@@ -12,7 +12,7 @@ Serve the repo root over HTTP. Image paths are root-relative (`/images/...`), so
 python3 -m http.server 8000
 ```
 
-Then open <http://localhost:8000>. The "Play" links point to `/`, so locally they reload this page instead of opening the game.
+Then open <http://localhost:8000>.
 
 ## What's here
 
@@ -22,7 +22,7 @@ Then open <http://localhost:8000>. The "Play" links point to `/`, so locally the
 | `images/station-night.webp` | Hero background |
 | `images/sublevel.webp` | Security camera section background |
 | `images/messages.webp`, `day-one.webp`, `work-order.webp`, `surveillance.webp` | Game screenshots (780×1688) |
-| `images/mark.webp` | Logo mark in the header |
+| `images/mark.webp` | Logo mark (not currently used on the page) |
 | `images/share.jpg` | Social sharing image (1200×630) |
 
 Fonts (Orbitron, IBM Plex Sans and IBM Plex Mono) load from Google Fonts.
@@ -35,11 +35,12 @@ Fonts (Orbitron, IBM Plex Sans and IBM Plex Mono) load from Google Fonts.
 - **Hero trace:** the script at the end of `index.html` draws the signal line. Its `gaps` array sets the spacing of the eleven pulses to match the game's recordings.
 - **Images:** set `width`, `height` and `alt` on each content image, and add `loading="lazy"` below the fold. Replacement screenshots should keep the 780×1688 size.
 
+## Release date
+
+The "Coming mid 2027" announcement appears twice in `index.html`, in the hero and in the closing section (`class="soon"`). Update both together.
+
 ## Deployment
 
-The page's metadata gives its public URL as `https://coldsignal.nervoussow.com/marketing.html`, and its "Play" links expect the game at `/` on the same domain. If either address changes, update these in `index.html`:
-
-- the `canonical`, `og:url` and `og:image` tags
-- the three `href="/"` Play links
+The page's metadata gives its public URL as `https://coldsignal.nervoussow.com/marketing.html`. If that changes, update the `canonical`, `og:url` and `og:image` tags in `index.html`.
 
 The page also references `/images/logo-128.png` and `/images/logo-256.png` (the favicon and Apple touch icon). These are not in this repo, so the host must supply them.
