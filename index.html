@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cold Signal: a mystery that lives on your phone</title>
+  <meta name="description" content="Cold Signal is a single-player mystery set at an Antarctic research station in winter. Read the messages, check the records, watch the cameras, and decide who to trust.">
+  <meta name="theme-color" content="#060c18">
+  <link rel="icon" type="image/png" href="/images/logo-128.png">
+  <link rel="apple-touch-icon" href="/images/logo-256.png">
+  <link rel="canonical" href="https://coldsignal.nervoussow.com/marketing.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cold Signal">
+  <meta property="og:description" content="You took a winter job in Antarctica. Your name was already in the records.">
+  <meta property="og:url" content="https://coldsignal.nervoussow.com/marketing.html">
+  <meta property="og:image" content="https://coldsignal.nervoussow.com/images/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+  <style>
+    /* Colors from the station at night: the sky, the snow, the lit windows, the signal. */
+    :root {
+      --night: #060c18; --sky: #0d1628; --ridge: #1b2740; --snow: #dbe5f0; --haze: #93a3b8;
+      --lamp: #f0b768; --signal: #7fe3ef;
+      --gutter: clamp(20px, 5vw, 72px);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--night); color: var(--snow); font: 400 18px/1.6 "IBM Plex Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; height: auto; }
+    h1, h2, h3, p, ul { margin: 0; }
+    h2 { font-size: clamp(28px, 4vw, 44px); line-height: 1.12; font-weight: 600; letter-spacing: -.015em; text-wrap: balance; }
+    h3 { font-size: 19px; line-height: 1.3; font-weight: 600; }
+    .lede { color: var(--haze); max-width: 54ch; text-wrap: pretty; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 var(--gutter); }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; border-radius: 4px; }
+
+    .play { display: inline-block; padding: 15px 30px; border-radius: 10px; background: var(--lamp); color: #1b1207; font-weight: 600; text-decoration: none; transition: background .15s; }
+    .play:hover { background: #ffcd85; }
+    .note { margin-top: 14px; color: var(--haze); font-size: 15px; }
+
+    /* Hero: the station as you would see it walking up. */
+    .hero { position: relative; min-height: min(100svh, 940px); display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
+    .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 38% 50%; }
+    .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,12,24,.35) 0%, rgba(6,12,24,0) 30%, rgba(6,12,24,.55) 62%, var(--night) 100%); }
+    .brand { position: absolute; z-index: 2; top: max(22px, env(safe-area-inset-top)); left: 0; right: 0; }
+    .brand .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand img { width: 44px; border-radius: 11px; }
+    .brand a { font-size: 16px; font-weight: 500; text-underline-offset: 5px; }
+    .hero .wrap.copy { position: relative; z-index: 2; width: 100%; padding-bottom: 34px; }
+    .hero h1 { font: 700 clamp(38px, 9vw, 104px)/1 Orbitron, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: #f3f8fd; }
+    .hero .hook { margin: 20px 0 30px; font-size: clamp(20px, 2.6vw, 28px); line-height: 1.35; max-width: 25ch; text-wrap: balance; }
+    .trace { position: relative; z-index: 2; display: block; width: 100%; height: 72px; animation: draw 5.5s linear .6s both; }
+    .trace path { fill: none; stroke: var(--signal); stroke-width: 1.6; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    @keyframes draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+
+    section { padding: clamp(72px, 11vw, 144px) 0; }
+    .phone { width: min(100%, 320px); border-radius: 38px; border: 7px solid #1a2233; background: #000; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,.55), 0 0 0 1px #2c3850; }
+    .phone img { width: 100%; }
+
+    .split { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: clamp(40px, 8vw, 120px); align-items: center; }
+    .split .text { display: grid; gap: 22px; }
+    .split.flip { grid-template-columns: 320px minmax(0, 1fr); }
+
+    .first { background: var(--sky); }
+    .first .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 56px; align-items: start; }
+    .first h2 { max-width: 8ch; position: sticky; top: 72px; }
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 300px)); gap: 48px; align-items: start; }
+    .pair figure { margin: 0; display: grid; gap: 20px; }
+    .pair figure:nth-child(2) { margin-top: 72px; }
+    figcaption { color: var(--haze); font-size: 16px; max-width: 320px; }
+
+    .crew { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 0 56px; margin: 52px 0 0; padding: 0; list-style: none; }
+    .crew li { padding: 24px 0; border-top: 1px solid var(--ridge); }
+    .crew span { color: var(--haze); font-size: 16px; }
+    .crew p { margin-top: 10px; }
+    .crew .absent p { color: var(--haze); }
+
+    .watch { position: relative; padding: 0; min-height: 88vh; display: grid; align-items: end; overflow: hidden; }
+    .watch > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.08) brightness(.62); }
+    .watch::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 4px), linear-gradient(180deg, transparent 30%, rgba(6,12,24,.92)); }
+    .watch .wrap { position: relative; z-index: 1; width: 100%; padding-bottom: 72px; display: grid; gap: 18px; }
+    .stamp { position: absolute; z-index: 1; top: 26px; left: max(var(--gutter), calc((100% - 1180px) / 2 + var(--gutter))); font: 400 14px "IBM Plex Mono", monospace; color: #e8eef5; }
+
+    .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; margin-top: 56px; }
+    .facts p { margin-top: 10px; color: var(--haze); }
+
+    .need { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px 80px; padding-top: 72px; margin-top: 88px; border-top: 1px solid var(--ridge); }
+    dl { margin: 0; display: grid; gap: 22px; }
+    dt { font-weight: 600; } dd { margin: 2px 0 0; color: var(--haze); }
+
+    .end { text-align: center; background: linear-gradient(180deg, var(--night), var(--sky)); }
+    .end h2 { max-width: 17ch; margin: 0 auto 32px; }
+    footer { padding: 30px 0 max(34px, env(safe-area-inset-bottom)); background: var(--sky); color: var(--haze); font-size: 15px; }
+
+    @media (max-width: 820px) {
+      body { font-size: 17px; }
+      .split, .split.flip, .need { grid-template-columns: minmax(0, 1fr); }
+      .split .phone, .pair .phone { justify-self: center; margin: 0 auto; }
+      .split.flip .phone { order: 2; }
+      .first .wrap { grid-template-columns: minmax(0, 1fr); }
+      .first h2 { position: static; max-width: none; }
+      .pair { grid-template-columns: minmax(0, 320px); justify-content: center; gap: 64px; }
+      .pair figure:nth-child(2) { margin-top: 0; }
+      .facts { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+      .hero > img { object-position: 30% 50%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .trace { animation: none; }
+      .play { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <img src="/images/station-night.webp" width="1536" height="1024" alt="Cooprae Station at night: low red buildings on legs, lit windows, snow under a single lamp." fetchpriority="high">
+    <div class="brand"><div class="wrap"><img src="/images/mark.webp" width="160" height="160" alt=""><a href="/">Play now</a></div></div>
+    <div class="wrap copy">
+      <h1>Cold Signal</h1>
+      <p class="hook">You took a winter job in Antarctica. Your name was already in the records.</p>
+      <a class="play" href="/">Play in your browser</a>
+      <p class="note">A single-player mystery for your phone. Nothing to download.</p>
+    </div>
+    <!-- Eleven pulses. -->
+    <svg class="trace" viewBox="0 0 1200 72" preserveAspectRatio="none" aria-hidden="true"><path d=""/></svg>
+  </header>
+
+  <main>
+    <section>
+      <div class="wrap split">
+        <div class="text">
+          <h2>The whole game happens on a phone</h2>
+          <p class="lede">A friend texts you about a job. You look it up, you apply, and the offer comes by email. A few minutes later you’re on your way to Cooprae Station.</p>
+          <p class="lede">From then on you have what the crew has: messages, files, station logs, camera feeds, and whatever people are willing to tell you.</p>
+        </div>
+        <div class="phone"><img src="/images/messages.webp" width="780" height="1688" loading="lazy" alt="A text conversation in the game. Olivia writes that Cooprae Station in Antarctica is hiring and tells you to apply."></div>
+      </div>
+    </section>
+
+    <section class="first">
+      <div class="wrap">
+        <h2>Your first shift</h2>
+        <div class="pair">
+          <figure>
+            <div class="phone"><img src="/images/day-one.webp" width="780" height="1688" loading="lazy" alt="The Day 1 screen: Yuki checks your radio, and Marcus asks you to meet him at the generator hall."></div>
+            <figcaption>You arrive on June 24. There are introductions, a bunk, a safety briefing, and a faulty sensor to look at.</figcaption>
+          </figure>
+          <figure>
+            <div class="phone"><img src="/images/work-order.webp" width="780" height="1688" loading="lazy" alt="A maintenance work order in the Files app. The inspection is dated June 23. The inspector is the player."></div>
+            <figcaption>The work order says the sensor was inspected on June 23. It says you did the inspection.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Seven people run the station until spring</h2>
+        <p class="lede" style="margin-top:20px">No flights come in winter. Whatever happens, these are the people it happens with.</p>
+        <ul class="crew">
+          <li><h3>Rourke</h3><span>Station commander</span><p>“If you are unsure whether an area is open, ask before entering.”</p></li>
+          <li><h3>Dr. Elias Kane</h3><span>Medical</span><p>“Tell me about any symptoms you develop.”</p></li>
+          <li><h3>Yuki Tanaka</h3><span>Communications</span><p>“If a voice gives you an instruction, ask for today’s word.”</p></li>
+          <li><h3>Dr. Sarah Chen</h3><span>Research</span><p>“If you send me a report, include when and where you took the reading.”</p></li>
+          <li><h3>Marcus Rodriguez</h3><span>Engineering</span><p>“Report faults before you try to fix them.”</p></li>
+          <li><h3>Milan Kovac</h3><span>Field operations, and your roommate</span><p>“Coffee is communal. Its quality is not guaranteed.”</p></li>
+          <li class="absent"><h3>Dr. Mara Voss</h3><span>Research</span><p>She is not at the briefing.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="watch">
+      <img src="/images/sublevel.webp" width="1200" height="800" loading="lazy" alt="Security camera view of a ramp leading down to a caged gate in a concrete corridor.">
+      <span class="stamp" aria-hidden="true">CAM-13 · Sublevel Access</span>
+      <div class="wrap">
+        <h2>You can check what people tell you</h2>
+        <p class="lede">Door logs, camera recordings, watch notes, rosters. The evidence is on your phone. Read it, and you’ll be asked to say what you think happened.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="split flip">
+          <div class="phone"><img src="/images/surveillance.webp" width="780" height="1688" loading="lazy" alt="The Surveillance app showing a live view of the station at night and a list of cameras. The Medical camera is offline."></div>
+          <div class="text">
+            <h2>It keeps its own time</h2>
+            <p class="lede">A test takes ten minutes, so it takes ten minutes. When your shift ends you sleep, and the next day opens hours later. Put the phone down and it can tell you when something is ready.</p>
+            <p class="lede">Nothing is lost while you’re away. The story waits for your decisions.</p>
+          </div>
+        </div>
+        <div class="facts">
+          <div><h3>Your choices stay with you</h3><p>Who you report to, who you protect, and what you keep quiet change what people do days later.</p></div>
+          <div><h3>No combat, no reflexes</h3><p>You read, compare, listen and choose. The danger is in what you believe.</p></div>
+          <div><h3>A story told day by day</h3><p>Each day is its own chapter, with a question to answer before you sleep.</p></div>
+        </div>
+        <div class="need">
+          <h2>What you need</h2>
+          <dl>
+            <div><dt>A phone and a browser</dt><dd>You can also add it to your home screen and play full screen.</dd></div>
+            <div><dt>A few minutes at a time</dt><dd>Play a scene, put it down, and come back when the next one is ready.</dd></div>
+            <div><dt>No account</dt><dd>Your progress is saved automatically and continues on the same device.</dd></div>
+            <div><dt>Your own settings</dt><dd>Reduced motion, larger text and higher contrast are built in.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="end">
+      <div class="wrap">
+        <h2>The station is expecting you</h2>
+        <a class="play" href="/">Play in your browser</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">Cold Signal. A work of fiction.</div></footer>
+
+  <script>
+    // The hero trace: a flat line with eleven pulses, spaced as the game's recordings are.
+    (function () {
+      var gaps = [4, 4, 2, 4, 4, 2, 1, 1, 5, 0.9], total = gaps.reduce(function (a, b) { return a + b; }, 0);
+      var left = 110, width = 980, base = 52, x = left, d = 'M0 ' + base;
+      for (var i = 0; i <= gaps.length; i++) {
+        d += ' L' + (x - 5).toFixed(1) + ' ' + base + ' L' + (x - 1.5).toFixed(1) + ' 10 L' + (x + 2).toFixed(1) + ' 64 L' + (x + 5).toFixed(1) + ' ' + base;
+        x += (gaps[i] || 0) / total * width;
+      }
+      document.querySelector('.trace path').setAttribute('d', d + ' L1200 ' + base);
+    })();
+  </script>
+</body>
+</html>
